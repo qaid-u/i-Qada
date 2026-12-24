@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>i-Qada</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>i-Qada</h1>
+      <p>Keep a record of missed (qada') prayers.</p>
+      <p class="note">These numbers are only arithmetic; ask a qualified teacher about your individual obligations.</p>
+      <p id="warning" class="warning" role="alert"></p>
+      <noscript><p class="warning">This app needs JavaScript.</p></noscript>
+    </header>
+
+    <section aria-labelledby="tracker-title">
+      <h2 id="tracker-title">Your record</h2>
+      <ul id="prayers"></ul>
+      <p class="total">Total remaining: <strong id="total">0</strong></p>
+      <button type="button" id="undo">Undo last action</button>
+      <p id="status" class="visually-hidden" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="calculator-title">
+      <h2 id="calculator-title">Calculator</h2>
+      <form id="calculator" novalidate>
+        <label for="start">First missed day</label>
+        <input type="date" id="start" required>
+        <label for="end">Last missed day</label>
+        <input type="date" id="end" required>
+        <label for="excluded">Days to exclude (exempt days or days already prayed)</label>
+        <input type="number" id="excluded" min="0" step="1" value="0" inputmode="numeric">
+        <button type="submit">Preview</button>
+      </form>
+      <p id="preview" aria-live="polite"></p>
+      <button type="button" id="add" hidden>Add to my record</button>
+    </section>
+
+    <section aria-labelledby="estimate-title">
+      <h2 id="estimate-title">Finish estimate</h2>
+      <label for="per-day">Prayers made up per day</label>
+      <input type="number" id="per-day" min="1" max="1000" step="1" value="5" inputmode="numeric">
+      <p id="estimate" aria-live="polite"></p>
+    </section>
+
+    <section aria-labelledby="backup-title">
+      <h2 id="backup-title">Backup</h2>
+      <p>Your record is saved only in this browser.</p>
+      <button type="button" id="export">Export JSON</button>
+      <label for="import">Import JSON</label>
+      <input type="file" id="import" accept=".json,application/json">
+      <p id="backup-message" aria-live="polite"></p>
+      <button type="button" id="reset">Reset record</button>
+    </section>
+  </main>
+</body>
+</html>
